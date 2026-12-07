@@ -4864,6 +4864,12 @@ function makeControlsStrip() {
                 .setInputPort(config.midiInput)
                 .bindToControlChange(DEFAULT_MIDI_CHANNEL, (PLUGIN_MIX_MODE_BUTTON_CC_BASE + i))
             controlsStrip[i].pluginButtonInput.mOnProcessValueChange = function(context, value, diff) {
+                // DIAG (studio test only, not for upstream): does ROTO send the
+                // switch CCs in MIX track focus (FUNC)? Basic level, so it shows
+                // in a release deploy's Script Console.
+                if (activeMode == ACTIVE_MODE_MIX && mixMode == MIX_MODE_TRACK_FOCUS) {
+                    utils.log("DIAG focus switch " + (this.i + 1) + " value=" + Math.round(value * 127) + " page=" + (focusPage + 1), utils.LOG_BASIC)
+                }
                 if (pluginModeActive()) pluginButtonInput(context, this.i, value)
                 else if (listenModeActive()) listenButtonInput(this.i, value)
             }.bind({i})
