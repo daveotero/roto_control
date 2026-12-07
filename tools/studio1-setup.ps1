@@ -81,7 +81,7 @@ else {
     # No group membership: without Users it has no right to sign in at the PC,
     # only network access to what it's granted below.
     New-LocalUser -Name $DeployUser -Password $pw -PasswordNeverExpires -UserMayNotChangePassword -AccountNeverExpires `
-        -Description 'Deploys the ROTO-CONTROL Cubase script from FlatlineServer' | Out-Null
+        -Description 'Deploys ROTO-CONTROL Cubase script' | Out-Null
     Write-Host "Created the '$DeployUser' account."
 }
 foreach ($group in @(Get-LocalGroup)) {
