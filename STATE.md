@@ -6,6 +6,7 @@ Fork `daveotero/roto_control` exists, cloned on FlatlineServer at `C:\Users\dave
 
 ## Deployment
 
+- STUDIO1 runs Cubase 16 (upgraded from 15 on 2026-12-07). Cubase keeps one unversioned `Documents\Steinberg\Cubase\MIDI Remote` folder, so 15 and 16 load the same script copy. The script is replaced in place, not installed as a second script; the fallback is `-Restore` or copying a backup folder back.
 - On STUDIO1 the script is installed at `C:\Users\dave\OneDrive\Documents\Steinberg\Cubase\MIDI Remote\Driver Scripts\Local\melbourne_instruments\roto_control` (Documents is in OneDrive, so deployed files also sync there). The setup script's backups of the official copy are in `C:\Users\dave\OneDrive\Documents\ROTO-CONTROL script backups\`.
 - That folder is shared as `\\STUDIO1\ROTO-Cubase`, writable only by the local account `STUDIO1\rotodeploy` (no sign-in rights, hidden). Its password is stored on FlatlineServer in daveotero's Credential Manager (`cmdkey /list:STUDIO1`).
 - `.deploy-backups/baseline/` holds the official upstream release as installed on STUDIO1 (identical to upstream commit 8919a35's files, LF line endings).
