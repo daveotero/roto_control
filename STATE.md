@@ -6,7 +6,8 @@ Fork `daveotero/roto_control` exists, cloned on FlatlineServer at `C:\Users\dave
 
 ## Deployment
 
-- `tools/studio1-setup.ps1` written, not yet run on STUDIO1. Creates the `ROTO-Cubase` share and the `rotodeploy` account.
+- On STUDIO1 the script is installed at `C:\Users\dave\OneDrive\Documents\Steinberg\Cubase\MIDI Remote\Driver Scripts\Local\melbourne_instruments\roto_control` (Documents is in OneDrive, so deployed files also sync there). The official copy is backed up under `C:\Users\dave\OneDrive\Documents\ROTO-CONTROL script backups\`.
+- `tools/studio1-setup.ps1` first run (2026-12-07) stopped at account creation (description too long, fixed). The `ROTO-Cubase` share and `rotodeploy` account don't exist until it's rerun.
 - The server's credential for STUDIO1 is not stored yet (`cmdkey /add:STUDIO1 /user:STUDIO1\rotodeploy`).
 - `tools/deploy-cubase.ps1` written, not yet run against STUDIO1.
 - STUDIO1 resolves over Tailscale (100.71.161.77) and answers on SMB 445. It refused share listing to the server's own account (expected).
