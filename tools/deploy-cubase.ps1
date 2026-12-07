@@ -45,10 +45,27 @@ if (-not (Test-Path -LiteralPath $Target)) {
     throw "Can't reach $Target. Is STUDIO1 on, and is its credential stored (cmdkey /list:STUDIO1)?"
 }
 
+# The upstream files (and the copies Melbourne Instruments' installer puts on
+# STUDIO1) use LF; a Windows checkout has CRLF (core.autocrlf). Deploy and
+# compare with LF so a deploy of upstream matches the installed files exactly.
+function Get-LfBytes([string]$path) {
+    $b = [IO.File]::ReadAllBytes($path)
+    $out = New-Object System.Collections.Generic.List[byte] ($b.Length)
+    for ($i = 0; $i -lt $b.Length; $i++) {
+        if ($b[$i] -eq 13 -and $i + 1 -lt $b.Length -and $b[$i + 1] -eq 10) { continue }
+        $out.Add($b[$i])
+    }
+    , $out.ToArray()
+}
+
+function Get-BytesHash([byte[]]$bytes) {
+    [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($bytes)) -replace '-', ''
+}
+
 function Get-Hashes([string]$dir) {
     $h = @{}
     Get-ChildItem -LiteralPath $dir -File -Filter '*.js' | ForEach-Object {
-        $h[$_.Name] = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash
+        $h[$_.Name] = Get-BytesHash (Get-LfBytes $_.FullName)
     }
     $h
 }
@@ -97,24 +114,25 @@ if ($Restore) {
 }
 
 $files = Get-ChildItem -LiteralPath $source -File -Filter '*.js'
+$expected = @{}
 foreach ($f in $files) {
-    Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $Target $f.Name) -Force
-}
-
-if ($Dev) {
-    $utils = Join-Path $Target 'utils.js'
-    $text = [IO.File]::ReadAllText($utils)
-    $new = $text -replace '(?m)^const RELEASE = true\b', 'const RELEASE = false'
-    if ($new -eq $text) { throw "Couldn't find 'const RELEASE = true' in utils.js; deploy without -Dev or update this script." }
-    [IO.File]::WriteAllText($utils, $new)
+    $bytes = Get-LfBytes $f.FullName
+    if ($Dev -and $f.Name -eq 'utils.js') {
+        $utf8 = New-Object System.Text.UTF8Encoding($false)
+        $text = $utf8.GetString($bytes)
+        $new = $text -replace '(?m)^const RELEASE = true\b', 'const RELEASE = false'
+        if ($new -eq $text) { throw "Couldn't find 'const RELEASE = true' in utils.js; deploy without -Dev or update this script." }
+        $bytes = $utf8.GetBytes($new)
+    }
+    [IO.File]::WriteAllBytes((Join-Path $Target $f.Name), $bytes)
+    $expected[$f.Name] = Get-BytesHash $bytes
 }
 
 # Verify every file landed as intended.
 $dst = Get-Hashes $Target
 foreach ($f in $files) {
-    if ($Dev -and $f.Name -eq 'utils.js') { continue }
-    if ($dst[$f.Name] -ne (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash) {
-        throw "$($f.Name) on the target doesn't match the checkout after copying."
+    if ($dst[$f.Name] -ne $expected[$f.Name]) {
+        throw "$($f.Name) on the target doesn't match what was written."
     }
 }
 

@@ -22,6 +22,7 @@ The Cubase machine is STUDIO1, not this server. `tools/deploy-cubase.ps1` copies
 
 - Deploy only when Dave is ready to test, and tell him what changed and what to try. He may be mid-session with a client: a broken script takes his controller down.
 - Cubase output (Script Console) is only visible on STUDIO1; ask Dave for it rather than guessing.
+- Deploy from whichever branch is checked out; `-Status` and `DEPLOYED.txt` say what's live. After a diagnostic or experiment, redeploy `studio` so STUDIO1 isn't left on a throwaway branch.
 
 ## Safety boundaries
 
