@@ -2,11 +2,14 @@
 
 ## Now
 
-- Decide with Dave: (a) write up the track-focus send on/off request for Melbourne Instruments (GitHub issue or support email; ask before posting), and/or (b) a script-only alternative: in all-tracks MIX with the knobs on a send, use one of the firmware's switch modes (LISTEN is the candidate, as it already reads presses from the input variables) to toggle that send on/off per track. Catch: the firmware draws the switch label, so it would still read LISTEN.
+- Dave to settle R2's open questions in `REQUESTS.md` (fixed send positions vs packed; page 1 blank vs pre-section controls).
+- R2 test: does the firmware accept 6 placeholder entries before the real sends, so sends 1–8 land on page 2 and 9–16 on page 3? A test branch from `studio`; deploy only when Dave is at STUDIO1 and free.
 
 ## Soon
 
-- Collect Dave's other integration ideas here.
+- Check Steinberg's MIDI Remote API for cue sends (R3) and per-slot send on/off (R1).
+- Decide whether to build R1's interim idea (send on/off in the 8-track view, in place of LISTEN).
+- Draft the firmware requests (`REQUESTS.md`, For Melbourne Instruments) once the list settles; ask Dave before posting anywhere.
 - Delete the `diag/focus-switch-log` branch (local and origin) once no longer useful.
 
 ## Waiting

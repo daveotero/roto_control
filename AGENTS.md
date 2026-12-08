@@ -8,6 +8,7 @@ Read only what the task needs, and skip files already in context:
 
 - `PROJECT.md`: purpose, scope and constraints. Read it when the project is unfamiliar.
 - `STATE.md` and `NEXT.md`: current status and the work queue. Read them when resuming work or prioritizing.
+- `REQUESTS.md`: Dave's wishlist, each item marked script, firmware or both, with status. Read it before working on a feature; update an item's status and findings as work happens.
 - `REFERENCES.md`: upstream repo, Steinberg's MIDI Remote API docs, ROTO's API PDFs.
 
 ## Branches
@@ -29,7 +30,7 @@ The Cubase machine is STUDIO1, not this server. `tools/deploy-cubase.ps1` copies
 - Ask before opening PRs or issues upstream, or posting anything to Melbourne Instruments. These are public and speak for Dave.
 - Pushing `studio` and feature branches to `origin` (Dave's fork) is fine.
 - Keep `.deploy-backups/baseline/` (the official copy from STUDIO1): it's the way back if a deploy breaks the controller.
-- The firmware is closed. Behavior the firmware owns (what screens draw, whether a switch sends MIDI in a view) can't be fixed here; collect it in `NEXT.md` as a request for Melbourne Instruments.
+- The firmware is closed. Behavior the firmware owns (what screens draw, whether a switch sends MIDI in a view) can't be fixed here; collect it in `REQUESTS.md` (For Melbourne Instruments).
 
 ## Working here
 
