@@ -2,7 +2,7 @@
 
 ## Summary
 
-Fork `daveotero/roto_control` exists, cloned on FlatlineServer at `C:\Users\daveotero\localdev\roto_control` (`origin` = fork, `upstream` = Melbourne-Instruments). `studio` branch holds the deploy tooling and these files. The deploy loop to STUDIO1 works. No feature changes yet; `diag/focus-switch-log` is a throwaway diagnostic branch.
+Fork `daveotero/roto_control` exists, cloned on FlatlineServer at `C:\Users\daveotero\localdev\roto_control` (`origin` = fork, `upstream` = Melbourne-Instruments). `studio` branch holds the deploy tooling and these files. The deploy loop to STUDIO1 works. No feature changes yet. `diag/focus-switch-log` was a throwaway diagnostic (done; can be deleted).
 
 ## Deployment
 
@@ -11,7 +11,8 @@ Fork `daveotero/roto_control` exists, cloned on FlatlineServer at `C:\Users\dave
 - That folder is shared as `\\STUDIO1\ROTO-Cubase`, writable only by the local account `STUDIO1\rotodeploy` (no sign-in rights, hidden). Its password is stored on FlatlineServer in daveotero's Credential Manager (`cmdkey /list:STUDIO1`).
 - `.deploy-backups/baseline/` holds the official upstream release as installed on STUDIO1 (identical to upstream commit 8919a35's files, LF line endings).
 - The deploy writes LF line endings, matching upstream and the installer. The Windows checkout has CRLF (core.autocrlf), so don't compare raw file hashes with the checkout.
-- Currently deployed: `studio` at 08d064e, release mode, byte-identical to the official install.
+- Currently deployed: `studio` (release mode), byte-identical to the official install. Dave reloads in Cubase when convenient.
+- ROTO firmware on STUDIO1: 4.0.0 (f4aa959), the current release (2026-11-26, Roto-Setup 4.0.0).
 
 ## Known about the script
 
@@ -21,6 +22,10 @@ Fork `daveotero/roto_control` exists, cloned on FlatlineServer at `C:\Users\dave
 - Logging: `utils.log(msg, utils.LOG_BASIC)` shows in the Script Console in release mode; `LOG_VERBOSE` needs `deploy-cubase.ps1 -Dev`.
 - The script references dev-only probe files (`da_probe.js` etc.) that upstream didn't publish. They're behind `false` flags, so the script runs without them.
 
+## Findings
+
+- 2026-12-07 switch test (`diag/focus-switch-log`, firmware 4.0.0, Cubase 16): in MIX track focus (FUNC), pressing the switches under the send knobs sent no CCs to the script (no `DIAG` lines; the script was connected and logging). The firmware ignores the switches in that view, so send on/off there needs a firmware change. Not checked: whether the firmware sends some SysEx instead (the script drops unknown SysEx silently); unlikely.
+
 ## Open questions
 
-- Does ROTO's firmware send the switch CCs (20–27, MIDI channel 16) in the track focus view, and does it light the switch LEDs there? Decides whether send on/off is a script change or a firmware request. `diag/focus-switch-log` logs them as `DIAG focus switch N value=V page=P`.
+- Would Melbourne Instruments add switch output (and LED control) in track focus? See `NEXT.md`.
