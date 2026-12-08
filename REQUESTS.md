@@ -26,7 +26,6 @@ Write better, more natural automation, with many parameters reachable at once: p
   - Showing every send slot in a fixed position, routed or not, is a script change.
   - A firmware option for "sends start on page 2", or a script-defined page 1, would be the clean version.
 - **Status:** idea; next step is a script test of placeholders.
-
 - **Note:** PLUGIN mode already has the channel EQ with the pre-section's low cut and high cut (frequency, slope, on) and phase. Input gain isn't in that default map.
 
 ## R3. Cue send page in track focus
